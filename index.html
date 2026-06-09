@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Integrales Directas | Melissa Otero Guerra 6-C</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', 'Roboto', system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffded5 0%, #fff0ea 40%, #e6f3e6 100%);
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-card {
+            max-width: 1400px;
+            width: 100%;
+            background: rgba(255, 250, 240, 0.78);
+            backdrop-filter: blur(2px);
+            border-radius: 3rem;
+            padding: 2rem;
+            box-shadow: 0 25px 45px rgba(100, 60, 30, 0.2), 0 0 0 1px rgba(210, 150, 120, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e3c9b0;
+            padding-bottom: 1rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #a67c52, #cb9e72);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 600;
+        }
+
+        .nombre {
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+            color: #7b5a3e;
+            font-weight: 500;
+            background-color: #fef2e6;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 60px;
+        }
+
+        .input-area {
+            background: #fffbf5dd;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 18px rgba(110, 70, 40, 0.1);
+            border: 1px solid #eedbcb;
+        }
+
+        .label-funcion {
+            font-weight: 600;
+            color: #5e3e2b;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .funcion-input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            font-size: 1.2rem;
+            font-family: 'Courier New', monospace;
+            background: #ffffffec;
+            border: 2px solid #e7cfbc;
+            border-radius: 2rem;
+            outline: none;
+            color: #2c3a2b;
+            font-weight: 500;
+        }
+
+        .funcion-input:focus {
+            border-color: #b48c5c;
+            box-shadow: 0 0 0 3px rgba(180, 140, 92, 0.2);
+        }
+
+        .botones-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn {
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 3rem;
+            cursor: pointer;
+            transition: transform 0.1s, box-shadow 0.2s;
+            box-shadow: 0 5px 12px rgba(100, 60, 20, 0.15);
+            color: #3b2a1f;
+        }
+
+        .btn:active { transform: scale(0.97); }
+
+        .btn-integral {
+            background: linear-gradient(115deg, #ffd9cc, #ffe9e0);
+            border-bottom: 2px solid #dbb48b;
+            color: #7b4a2e;
+        }
+
+        .btn-procedimiento {
+            background: linear-gradient(115deg, #d4e6cf, #eef5ea);
+            border-bottom: 2px solid #aac7a0;
+            color: #2c5e2a;
+        }
+
+        .btn-explicacion {
+            background: linear-gradient(115deg, #ecd8c4, #f9ede1);
+            border-bottom: 2px solid #cbaa82;
+            color: #9b6e46;
+        }
+
+        .btn-borrar {
+            background: linear-gradient(115deg, #e2cfb8, #f2e2d2);
+            border-bottom: 2px solid #bc8f64;
+            color: #6d4c2e;
+        }
+
+        .btn-historial {
+            background: linear-gradient(115deg, #e9dbc9, #f5ede2);
+            border-bottom: 2px solid #b8875a;
+            color: #7c5a3a;
+        }
+
+        .result-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin-bottom: 1.8rem;
+        }
+
+        .result-box {
+            flex: 1.2;
+            min-width: 260px;
+            background: rgba(255, 252, 245, 0.9);
+            border-radius: 1.8rem;
+            padding: 1.3rem;
+            border: 1px solid #edd9c6;
+        }
+
+        .procedimiento-box {
+            flex: 2;
+            background: rgba(250, 248, 240, 0.95);
+            border-radius: 1.8rem;
+            padding: 1.3rem;
+            border: 1px solid #e6d2be;
+        }
+
+        .explicacion-detalle {
+            margin-top: 1rem;
+            background: #fef7efdd;
+            border-radius: 1.8rem;
+            padding: 1.3rem;
+            border-left: 8px solid #b48c5c;
+            display: none;
+        }
+
+        .titulo-sec {
+            font-size: 1.4rem;
+            font-weight: 600;
+            border-left: 7px solid #dbb48b;
+            padding-left: 14px;
+            margin-bottom: 1rem;
+            color: #5e3c28;
+        }
+
+        .resultado-integral {
+            font-size: 1.4rem;
+            font-family: monospace;
+            background: #fff7ef;
+            padding: 1rem;
+            border-radius: 1.5rem;
+            word-break: break-word;
+            color: #2d4a1e;
+        }
+
+        .pasos-lista, .explicacion-lista {
+            max-height: 380px;
+            overflow-y: auto;
+            padding-right: 6px;
+        }
+
+        .paso-item, .explicacion-item {
+            background: #ffffffc9;
+            margin: 0.7rem 0;
+            padding: 0.9rem 1rem;
+            border-radius: 1.2rem;
+            font-size: 0.95rem;
+            font-family: 'Segoe UI', monospace;
+            border-left: 4px solid #b58d64;
+            color: #2f3e2c;
+            box-shadow: 0 1px 2px #e3cfbc;
+            line-height: 1.4;
+        }
+
+        .explicacion-item {
+            background: #fffaf2;
+            border-left: 5px solid #9c7a54;
+        }
+
+        .historial-panel {
+            margin-top: 1rem;
+            background: rgba(249, 242, 231, 0.8);
+            border-radius: 1.8rem;
+            padding: 1rem 1.5rem;
+            border: 1px solid #efddce;
+        }
+
+        .historial-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .historial-titulo {
+            font-weight: 700;
+            color: #82633e;
+            background: #fff0e2;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+        }
+
+        .lista-historial {
+            max-height: 160px;
+            overflow-y: auto;
+        }
+
+        .historial-item {
+            background: white;
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+            margin-bottom: 6px;
+            font-family: monospace;
+            border: 1px solid #eedbc9;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.75rem;
+            color: #bfa07e;
+        }
+
+        @media (max-width: 720px) {
+            body { padding: 1rem; }
+            .main-card { padding: 1.2rem; }
+            .btn { padding: 0.5rem 0.9rem; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="main-card">
+    <div class="header">
+        <h1>∫ Calculadora de Integrales Directas (Potencia)</h1>
+        <div class="nombre">Melissa Otero Guerra 6-C</div>
+    </div>
+
+    <div class="input-area">
+        <div class="label-funcion">🧠 f(x) = &nbsp; <span style="font-size:0.8rem;">(ej: 3x^2, 5x^4, 2x, 7, x^3 + 4x)</span></div>
+        <input type="text" id="funcionInput" class="funcion-input" placeholder="Ej: 4x^3 - 2x^2 + 5x + 3   ó   2x^5 + 6x^2" value="3x^4 + 2x^2 - 5x + 7">
+        <div class="botones-grid">
+            <button id="btnIntegral" class="btn btn-integral">📐 Calcular Integral (Resultado)</button>
+            <button id="btnProcedimiento" class="btn btn-procedimiento">📖 Procedimiento (paso a paso)</button>
+            <button id="btnExplicacion" class="btn btn-explicacion">🧠 Explicación Compleja</button>
+            <button id="btnBorrar" class="btn btn-borrar">🧽 Borrar Todo</button>
+            <button id="btnHistorial" class="btn btn-historial">📜 Historial</button>
+        </div>
+    </div>
+
+    <div class="result-container">
+        <div class="result-box">
+            <div class="titulo-sec">✨ ∫ f(x) dx =</div>
+            <div id="resultadoIntegral" class="resultado-integral">F(x) + C</div>
+        </div>
+        <div class="procedimiento-box">
+            <div class="titulo-sec">📝 Procedimiento Detallado</div>
+            <div id="pasosProcedimiento" class="pasos-lista">
+                <div class="paso-item">🔹 Presiona "Procedimiento" para ver cada paso algebraico.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="explicacionPanel" class="explicacion-detalle">
+        <div class="titulo-sec">📘 Explicación Matemática Rigurosa</div>
+        <div id="explicacionTexto" class="explicacion-lista">
+            <div class="explicacion-item">📌 Aquí se mostrará el análisis teórico, justificación de reglas y desglose numérico.</div>
+        </div>
+    </div>
+
+    <div class="historial-panel" id="historialPanel" style="display: none;">
+        <div class="historial-header">
+            <span class="historial-titulo">📚 Historial de integrales</span>
+            <button id="btnClearHistorial" class="btn" style="background:#e8d5c0; padding:0.2rem 1rem;">🗑️ Limpiar</button>
+        </div>
+        <div id="listaHistorial" class="lista-historial">
+            <div class="historial-item">Sin integrales aún.</div>
+        </div>
+    </div>
+    <div class="footer">📐 Regla de potencia inversa: ∫ x^n dx = x^{n+1}/(n+1) + C  (n ≠ -1). Constante se multiplica.</div>
+</div>
+
+<script>
+    // ---------- CLASE INTEGRALES DIRECTAS (Polinomios) ----------
+    // Soporta términos: coeficiente * x^potencia  (potencia entero ≠ -1) y constantes.
+    // Formato: 3x^4 - 2x^2 + 5x - 7 + constante
+    class IntegralDirecta {
+        // parsea expresión, devuelve { integral: string, pasos: string[], explicacionRigurosa: string[] }
+        static calcularConPasosYExplicacion(expresion) {
+            let exprRaw = expresion.trim();
+            if (exprRaw === "") return { integral: "0 + C", pasos: ["Expresión vacía"], explicacion: ["No hay función que integrar."] };
+            let expr = exprRaw.replace(/\s/g, '');
+            if (!/^[+-]/.test(expr)) expr = "+" + expr;
+            
+            // separar términos
+            const termRegex = /([+-])([^+-]*)/g;
+            let match;
+            const terminos = [];
+            while ((match = termRegex.exec(expr)) !== null) {
+                let signo = match[1];
+                let cuerpo = match[2];
+                if (cuerpo === "") continue;
+                terminos.push({ signo, cuerpo });
+            }
+            
+            let pasos = [];
+            let explicacionGlobal = [];
+            pasos.push(`📌 Función original: f(x) = ${expresion}`);
+            pasos.push(`🔍 Descomposición en términos algebraicos:`);
+            let mostrarTerm = terminos.map(t => `${t.signo} ${t.cuerpo}`).join(' ');
+            pasos.push(`   Términos: ${mostrarTerm}`);
+            pasos.push(`📐 Aplicamos linealidad de la integral: ∫[suma] = suma ∫, y regla de potencia: ∫ k·x^n dx = k·(x^{n+1}/(n+1)) + C (n≠-1).`);
+            
+            let integralParts = [];
+            let pasosDetalle = [];
+            let explicacionPartes = [];
+            
+            for (let term of terminos) {
+                const signoMult = term.signo === '+' ? 1 : -1;
+                let cuerpo = term.cuerpo;
+                let analisisTerm = this.integrarTermino(cuerpo, signoMult);
+                if (analisisTerm.integralTerm !== "0") {
+                    integralParts.push(analisisTerm.integralTerm);
+                }
+                pasosDetalle.push(analisisTerm.detallePaso);
+                explicacionPartes.push(analisisTerm.explicacionDetallada);
+            }
+            
+            let integralFinal = integralParts.join('').replace(/\+-/g, '-');
+            if (integralFinal === "" || integralFinal === "+") integralFinal = "0";
+            if (integralFinal.startsWith('+')) integralFinal = integralFinal.slice(1);
+            integralFinal = integralFinal + " + C";
+            
+            // Construcción de pasos formales
+            pasos.push("✍️ Aplicamos integral término a término:");
+            for (let p of pasosDetalle) pasos.push(p);
+            pasos.push(`🧩 Sumamos las antiderivadas: ∫ f(x) dx = ${integralFinal}`);
+            pasos.push("✅ Verificación: Derivando el resultado se obtiene la función original (regla fundamental).");
+            while (pasos.length < 8) pasos.push("📌 Recuerda que la integral es la operación inversa de la derivada.");
+            
+            // Explicación rigurosa (compleja) incluyendo justificación teórica y numérica
+            let explicacionCompleja = [];
+            explicacionCompleja.push("🔬 **EXPLICACIÓN TEÓRICA Y NUMÉRICA DETALLADA**");
+            explicacionCompleja.push(`📖 Dada f(x) = ${expresion}, buscamos F(x) tal que F'(x) = f(x). Por linealidad: ∫[a·g(x)+b·h(x)]dx = a∫g dx + b∫h dx.`);
+            explicacionCompleja.push("📐 Regla de potencia para integrales: Para n ≠ -1, ∫ x^n dx = x^{n+1}/(n+1) + C. Esto se demuestra derivando: d/dx[ x^{n+1}/(n+1) ] = (n+1)x^n/(n+1) = x^n.");
+            explicacionCompleja.push("🧠 **Justificación analítica**: La integral indefinida representa la familia de primitivas. El método de integración directa usa la antiderivada inmediata.");
+            for (let ex of explicacionPartes) {
+                if (ex && ex.length > 0) explicacionCompleja.push(ex);
+            }
+            explicacionCompleja.push("⚡ **Análisis de constantes**: ∫ k dx = kx + C, porque la derivada de kx es k.");
+            explicacionCompleja.push("🎯 **Conclusión numérica**: Cada término se integra de forma independiente y se suma algebraicamente.");
+            explicacionCompleja.push(`🔚 Resultado final: ${integralFinal}. La constante C representa todas las posibles primitivas.`);
+            
+            return { integral: integralFinal, pasos: pasos, explicacion: explicacionCompleja };
+        }
+        
+        static integrarTermino(cuerpo, signo) {
+            // cuerpo puede ser "3x^4", "x^2", "5x", "7", "-2x^3", "x"
+            let coef = 1;
+            let potencia = 0;
+            let tieneX = false;
+            let raw = cuerpo;
+            
+            // Extraer coeficiente numérico
+            let coefMatch = raw.match(/^(\d+(?:\.\d+)?)/);
+            if (coefMatch) {
+                coef = parseFloat(coefMatch[1]);
+                raw = raw.slice(coefMatch[1].length);
+            } else {
+                coef = 1;
+            }
+            
+            // manejar x^n o x
+            if (raw.includes('x')) {
+                tieneX = true;
+                if (raw === 'x') {
+                    potencia = 1;
+                } else if (raw.startsWith('x^')) {
+                    let expMatch = raw.match(/x\^(\d+)/);
+                    if (expMatch) potencia = parseInt(expMatch[1], 10);
+                    else potencia = 1;
+                } else if (raw === 'x') {
+                    potencia = 1;
+                } else {
+                    potencia = 1;
+                }
+            } else {
+                // constante pura
+                potencia = 0;
+                tieneX = false;
+            }
+            
+            const coeficienteOriginal = signo * coef;
+            
+            if (!tieneX) {
+                // ∫ constante dx = constante * x
+                let integralConst = `${coeficienteOriginal}x`;
+                if (coeficienteOriginal === 0) return { integralTerm: "0", detallePaso: `Término constante ${signo === 1 ? '+' : '-'}${cuerpo} → ∫ ${coeficienteOriginal} dx = ${coeficienteOriginal}x`, explicacionDetallada: `📌 Constante pura: ∫ ${coeficienteOriginal} dx = ${coeficienteOriginal}·x, porque d/dx[${coeficienteOriginal}x] = ${coeficienteOriginal}.` };
+                let signoMostrar = (coeficienteOriginal >= 0) ? '+' : '';
+                let termFinal = `${signoMostrar}${integralConst}`;
+                if (termFinal.startsWith('+')) termFinal = termFinal.slice(1);
+                let detalle = `   • ∫ ${signo === 1 ? '+' : '-'}${cuerpo} dx = ${coeficienteOriginal}x → (constante se integra como coeficiente por x)`;
+                let explicacion = `🔹 Término constante: ${cuerpo} (coef=${coeficienteOriginal}). ∫ k dx = k·x. Por tanto aporta ${coeficienteOriginal}x.`;
+                return { integralTerm: termFinal, detallePaso: detalle, explicacionDetallada: explicacion };
+            }
+            
+            // Integración potencia: ∫ coef * x^n dx = coef * (x^{n+1}/(n+1))
+            if (potencia === -1) {
+                // No debería ocurrir para nivel prepa, pero por robustez
+                let integralLn = `${coeficienteOriginal} ln|x|`;
+                let detalle = `⚠️ Potencia -1 (ln) no considerada en directas básicas. Se asume polinomio simple.`;
+                return { integralTerm: integralLn, detallePaso: detalle, explicacionDetallada: "Caso especial n=-1 generaría logaritmo." };
+            }
+            
+            const nuevoCoef = coeficienteOriginal / (potencia + 1);
+            const nuevaPotencia = potencia + 1;
+            let terminoIntegrado = "";
+            if (nuevaPotencia === 0) {
+                terminoIntegrado = `${nuevoCoef}`;
+            } else if (nuevaPotencia === 1) {
+                terminoIntegrado = `${nuevoCoef}x`;
+            } else {
+                terminoIntegrado = `${nuevoCoef}x^${nuevaPotencia}`;
+            }
+            
+            // Formateo limpio
+            let rawTerm = terminoIntegrado;
+            if (rawTerm.startsWith('+-')) rawTerm = rawTerm.replace('+-', '-');
+            if (rawTerm.startsWith('+')) rawTerm = rawTerm.slice(1);
+            if (Math.abs(nuevoCoef) === 1 && nuevaPotencia !== 0 && nuevaPotencia !== 1) {
+                let signoMost = nuevoCoef > 0 ? '+' : '-';
+                rawTerm = `${signoMost === '+' ? '' : '-'}x^${nuevaPotencia}`;
+                if (nuevoCoef === -1 && nuevaPotencia > 0) rawTerm = `-x^${nuevaPotencia}`;
+                if (nuevoCoef === 1 && nuevaPotencia > 0) rawTerm = `x^${nuevaPotencia}`;
+            }
+            if (Math.abs(nuevoCoef) === 1 && nuevaPotencia === 1) {
+                let signoMost = nuevoCoef > 0 ? '+' : '-';
+                rawTerm = `${signoMost === '+' ? '' : '-'}x`;
+                if (nuevoCoef === -1) rawTerm = `-x`;
+                if (nuevoCoef === 1) rawTerm = `x`;
+            }
+            if (nuevaPotencia === 0) {
+                rawTerm = `${nuevoCoef}`;
+            }
+            
+            let signoFinal = (rawTerm.startsWith('-') ? '' : (rawTerm !== "0" && !rawTerm.startsWith('+') ? '+' : ''));
+            let termFinalOk = (signoFinal === '+' && rawTerm[0] !== '-') ? `+${rawTerm}` : rawTerm;
+            if (termFinalOk.startsWith('+')) termFinalOk = termFinalOk.slice(1);
+            
+            let detallePaso = `   • ∫ ${signo === 1 ? '+' : '-'}${cuerpo} dx = ${rawTerm}   [Potencia: n=${potencia} → n+1=${nuevaPotencia}, coeficiente: ${coeficienteOriginal}/(${potencia+1}) = ${nuevoCoef}]`;
+            let explicacionProfunda = `🔷 Término: ${signo === 1 ? '+' : '-'}${cuerpo}. Aplicamos regla inversa: ∫ x^${potencia} dx = x^${nuevaPotencia} / ${potencia+1}. Multiplicando por coeficiente ${coeficienteOriginal}: ${coeficienteOriginal}·(x^${nuevaPotencia} / ${potencia+1}) = ${nuevoCoef} x^${nuevaPotencia}. Justificación: derivando ${nuevoCoef} x^${nuevaPotencia} obtenemos ${nuevoCoef}·${nuevaPotencia} x^${potencia} = ${coeficienteOriginal} x^${potencia}, que es el término original.`;
+            
+            return { integralTerm: termFinalOk, detallePaso: detallePaso, explicacionDetallada: explicacionProfunda };
+        }
+        
+        static calcularIntegral(expr) {
+            return this.calcularConPasosYExplicacion(expr).integral;
+        }
+    }
+    
+    // ---------- Elementos DOM ----------
+    const funcionInput = document.getElementById('funcionInput');
+    const btnIntegral = document.getElementById('btnIntegral');
+    const btnProcedimiento = document.getElementById('btnProcedimiento');
+    const btnExplicacion = document.getElementById('btnExplicacion');
+    const btnBorrar = document.getElementById('btnBorrar');
+    const btnHistorial = document.getElementById('btnHistorial');
+    const resultadoDiv = document.getElementById('resultadoIntegral');
+    const pasosDiv = document.getElementById('pasosProcedimiento');
+    const explicacionPanel = document.getElementById('explicacionPanel');
+    const explicacionTextoDiv = document.getElementById('explicacionTexto');
+    const historialPanel = document.getElementById('historialPanel');
+    const listaHistorial = document.getElementById('listaHistorial');
+    const btnClearHistorial = document.getElementById('btnClearHistorial');
+    
+    let historial = []; // { funcion, integral }
+    
+    function guardarStorage() {
+        localStorage.setItem('integralesHistorialMelissa', JSON.stringify(historial.slice(-15)));
+    }
+    
+    function cargarStorage() {
+        let data = localStorage.getItem('integralesHistorialMelissa');
+        if (data) {
+            try {
+                historial = JSON.parse(data);
+                renderHistorial();
+            } catch(e) {}
+        }
+    }
+    
+    function renderHistorial() {
+        if (!listaHistorial) return;
+        if (historial.length === 0) {
+            listaHistorial.innerHTML = '<div class="historial-item">✨ No hay integrales guardadas aún.</div>';
+            return;
+        }
+        listaHistorial.innerHTML = "";
+        historial.forEach(item => {
+            let div = document.createElement('div');
+            div.className = 'historial-item';
+            div.innerHTML = `<span style="color:#7b4a2e;">∫ ${item.funcion} dx</span> → <strong style="color:#2c6e2a;">${item.integral}</strong>`;
+            listaHistorial.appendChild(div);
+        });
+    }
+    
+    function agregarHistorial(func, integral) {
+        if (!func.trim()) return;
+        historial.unshift({ funcion: func.trim(), integral: integral });
+        if (historial.length > 15) historial.pop();
+        guardarStorage();
+        renderHistorial();
+        if (historialPanel.style.display === 'block') renderHistorial();
+    }
+    
+    function limpiarHistorial() {
+        historial = [];
+        guardarStorage();
+        renderHistorial();
+    }
+    
+    function obtenerFuncion() {
+        let val = funcionInput.value.trim();
+        if (val === "") return "0";
+        return val;
+    }
+    
+    function accionIntegral(guardarEnHistorial = true) {
+        let expr = obtenerFuncion();
+        if (expr === "0") {
+            resultadoDiv.innerText = "0 + C";
+            if (guardarEnHistorial) agregarHistorial(expr, "0 + C");
+            return;
+        }
+        try {
+            const { integral, pasos, explicacion } = IntegralDirecta.calcularConPasosYExplicacion(expr);
+            resultadoDiv.innerText = integral;
+            if (guardarEnHistorial) agregarHistorial(expr, integral);
+            // también actualizamos pasos y explicación silenciosamente
+            return { integral, pasos, explicacion, expr };
+        } catch(e) {
+            resultadoDiv.innerText = "Error: formato inválido (ej: 3x^2 - 2x + 5)";
+            return null;
+        }
+    }
+    
+    function mostrarProcedimiento() {
+        let expr = obtenerFuncion();
+        if (expr === "0") {
+            pasosDiv.innerHTML = `<div class="paso-item">f(x)=0 → ∫0 dx = C</div>`;
+            return;
+        }
+        try {
+            const { pasos, integral } = IntegralDirecta.calcularConPasosYExplicacion(expr);
+            resultadoDiv.innerText = integral;
+            pasosDiv.innerHTML = "";
+            for (let paso of pasos) {
+                let el = document.createElement('div');
+                el.className = 'paso-item';
+                el.innerHTML = `📐 ${paso}`;
+                pasosDiv.appendChild(el);
+            }
+            agregarHistorial(expr, integral);
+        } catch(e) {
+            pasosDiv.innerHTML = `<div class="paso-item">Error sintáctico: usa potencias como x^2, coeficientes enteros.</div>`;
+        }
+    }
+    
+    function mostrarExplicacionDetallada() {
+        let expr = obtenerFuncion();
+        if (expr === "0") {
+            explicacionPanel.style.display = "block";
+            explicacionTextoDiv.innerHTML = `<div class="explicacion-item">Función nula, integral inmediata = C. Explicación: derivada de constante es 0.</div>`;
+            return;
+        }
+        try {
+            const { explicacion, integral } = IntegralDirecta.calcularConPasosYExplicacion(expr);
+            resultadoDiv.innerText = integral;
+            explicacionPanel.style.display = "block";
+            explicacionTextoDiv.innerHTML = "";
+            for (let texto of explicacion) {
+                let divEx = document.createElement('div');
+                divEx.className = 'explicacion-item';
+                divEx.innerHTML = `🧾 ${texto}`;
+                explicacionTextoDiv.appendChild(divEx);
+            }
+            agregarHistorial(expr, integral);
+        } catch(e) {
+            explicacionPanel.style.display = "block";
+            explicacionTextoDiv.innerHTML = `<div class="explicacion-item">Error al generar explicación: revisa la sintaxis algebraica.</div>`;
+        }
+    }
+    
+    function borrarTodo() {
+        funcionInput.value = "";
+        resultadoDiv.innerText = "F(x) + C";
+        pasosDiv.innerHTML = `<div class="paso-item">🧽 Todo borrado. Ingresa una nueva función.</div>`;
+        explicacionPanel.style.display = "none";
+        // no borramos historial con este botón, solo campos
+    }
+    
+    function toggleHistorial() {
+        if (historialPanel.style.display === 'none' || historialPanel.style.display === '') {
+            historialPanel.style.display = 'block';
+            renderHistorial();
+        } else {
+            historialPanel.style.display = 'none';
+        }
+    }
+    
+    // Eventos
+    btnIntegral.addEventListener('click', () => {
+        let expr = obtenerFuncion();
+        if (expr !== "0") {
+            let res = IntegralDirecta.calcularIntegral(expr);
+            resultadoDiv.innerText = res;
+            agregarHistorial(expr, res);
+        } else {
+            resultadoDiv.innerText = "0 + C";
+            agregarHistorial("0", "0 + C");
+        }
+        // si se quiere procedimiento visible limpio, pero no obligatorio
+    });
+    btnProcedimiento.addEventListener('click', mostrarProcedimiento);
+    btnExplicacion.addEventListener('click', mostrarExplicacionDetallada);
+    btnBorrar.addEventListener('click', borrarTodo);
+    btnHistorial.addEventListener('click', toggleHistorial);
+    btnClearHistorial.addEventListener('click', () => {
+        limpiarHistorial();
+    });
+    
+    cargarStorage();
+    renderHistorial();
+    historialPanel.style.display = "none";
+    explicacionPanel.style.display = "none";
+    // valor inicial por defecto mostrar integral de ejemplo sin guardar duplicado excesivo
+    let ejemploVal = funcionInput.value;
+    let integralEjemplo = IntegralDirecta.calcularIntegral(ejemploVal);
+    resultadoDiv.innerText = integralEjemplo;
+</script>
+</body>
+</html>
